@@ -63,6 +63,8 @@ ThemeData buildAppTheme() {
   final base = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
+    // Bundled so Latin and Arabic text render identically without a CDN fetch.
+    fontFamily: 'Cairo',
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.primary,
@@ -75,7 +77,7 @@ ThemeData buildAppTheme() {
 
   return base.copyWith(
     textTheme: base.textTheme.apply(
-      fontFamily: 'Inter',
+      fontFamily: 'Cairo',
       bodyColor: AppColors.foreground,
       displayColor: AppColors.foreground,
     ),

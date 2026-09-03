@@ -24,9 +24,13 @@ class Shell extends StatelessWidget {
             child: child,
           ),
         ),
+        // `heightFactor: 1` makes the Align hug the bar's own height — a
+        // Center here would expand to fill the whole Scaffold.
         bottomNavigationBar: bottomNav == null
             ? null
-            : Center(
+            : Align(
+                alignment: Alignment.bottomCenter,
+                heightFactor: 1,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: kShellMaxWidth),
                   child: bottomNav,

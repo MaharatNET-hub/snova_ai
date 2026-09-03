@@ -352,8 +352,8 @@ class _BottomNav extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          child: Row(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              child: Row(
             children: [
               for (final (key, icon, label, badge) in items)
                 Expanded(
@@ -397,14 +397,18 @@ class _BottomNav extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 3),
-                          Text(
+                          SizedBox(
+                            width: double.infinity,
+                            child: Text(
                             label,
                             maxLines: 1,
+                            textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
                               color: tab == key ? AppColors.indigo600 : AppColors.slate400,
+                            ),
                             ),
                           ),
                         ],

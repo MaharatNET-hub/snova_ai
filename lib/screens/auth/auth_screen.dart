@@ -127,7 +127,9 @@ class _AuthScreenState extends State<AuthScreen> {
             ),
           ),
           child: SafeArea(
-            child: Center(
+            child: Align(
+              // Top-aligned like the web form; centring leaves a dead gap.
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: kShellMaxWidth),
                 child: SingleChildScrollView(

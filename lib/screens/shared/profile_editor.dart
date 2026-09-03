@@ -151,7 +151,6 @@ class _ProfileEditorState extends State<ProfileEditor> {
                 ],
               ),
             ),
-            const LangButton(),
           ],
         ),
         const SizedBox(height: 22),

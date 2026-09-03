@@ -41,11 +41,13 @@ class DispatchView extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: _stat(t.t('activeDrivers'), '${online.length}', AppColors.success),
+                      child: _stat(t.t('activeDrivers'), '${online.length}',
+                          AppColors.success, Icons.two_wheeler),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: _stat(t.t('liveOrders'), '${live.length}', AppColors.primary),
+                      child: _stat(t.t('liveOrders'), '${live.length}',
+                          AppColors.primary, Icons.local_shipping_outlined),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -53,6 +55,7 @@ class DispatchView extends StatelessWidget {
                         t.t('completedDeliveries'),
                         '${list.where((o) => o.status == OrderStatus.delivered).length}',
                         AppColors.indigo600,
+                        Icons.task_alt,
                       ),
                     ),
                   ],
@@ -102,7 +105,7 @@ class DispatchView extends StatelessWidget {
     );
   }
 
-  Widget _stat(String label, String value, Color color) {
+  Widget _stat(String label, String value, Color color, IconData icon) {
     return SwiftCard(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -115,7 +118,7 @@ class DispatchView extends StatelessWidget {
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(Icons.circle, size: 10, color: color),
+            child: Icon(icon, size: 16, color: color),
           ),
           const SizedBox(height: 10),
           Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),

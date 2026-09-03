@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -56,6 +57,13 @@ class SnovaApp extends StatelessWidget {
             theme: buildAppTheme(),
             locale: i18n.lang.locale,
             supportedLocales: const [Locale('en'), Locale('ar'), Locale('ur')],
+            // Without these, Material widgets have no MaterialLocalizations
+            // for ar/ur and every TextField and Tooltip throws at build time.
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
             builder: (context, child) => Directionality(
               textDirection: i18n.dir,
               child: child ?? const SizedBox.shrink(),

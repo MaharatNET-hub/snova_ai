@@ -54,7 +54,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
           child: SafeArea(
-            child: Center(
+            child: Align(
+              // Top-aligned like the web form; centring leaves a dead gap.
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: kShellMaxWidth),
                 child: SingleChildScrollView(

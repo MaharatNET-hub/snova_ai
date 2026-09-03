@@ -256,10 +256,14 @@ class _ActiveJobCardState extends State<ActiveJobCard> {
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(
+              // Icon-only: the Arabic label does not fit beside the advance
+              // button on a narrow phone.
+              Tooltip(
+                message: t.t('chatWithCustomer'),
                 child: SwiftButton(
-                  label: t.t('chatWithCustomer'),
+                  label: '',
                   icon: Icons.chat_bubble_outline,
+                  expand: false,
                   variant: SwiftButtonVariant.tonal,
                   onPressed: () => showOrderChat(
                     context,
@@ -272,7 +276,6 @@ class _ActiveJobCardState extends State<ActiveJobCard> {
               if (next != null) ...[
                 const SizedBox(width: 10),
                 Expanded(
-                  flex: 2,
                   child: SwiftButton(
                     label: t.t(next.labelKey),
                     icon: Icons.arrow_forward,
